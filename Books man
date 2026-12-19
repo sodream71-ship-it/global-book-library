@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172e">
+<title>Global Book Library</title>
+
+<style>
+:root {
+  --bg: #f4f6fc;
+  --navy: #10172e;
+  --blue: #4568f5;
+  --purple: #7655df;
+  --gold: #ffbd59;
+  --white: #ffffff;
+  --text: #202943;
+  --muted: #778198;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  padding: 65px 7%;
+  color: white;
+  background: linear-gradient(120deg, #10172e, #344bc0, #7655df);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #e0e6ff;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.search-box {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  background: white;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 13px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.search-box button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.container {
+  width: 86%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 24px;
+}
+
+.categories {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.category {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  border: 1px solid #e1e5f1;
+  font-size: 14px;
+}
+
+.category.active,
+.category:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 22px;
+}
+
+.book {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #192b4d12;
+  transition: .2s;
+}
+
+.book:hover {
+  transform: translateY(-5px);
+}
+
+.book-cover {
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(145deg, #4568f5, #7655df);
+}
+
+.cover-2 { background: linear-gradient(145deg,#0f9b8e,#175c8e); }
+.cover-3 { background: linear-gradient(145deg,#d65b73,#853c9f); }
+.cover-4 { background: linear-gradient(145deg,#c17b26,#8c392a); }
+.cover-5 { background: linear-gradient(145deg,#334e68,#1d2738); }
+
+.book-info {
+  padding: 15px;
+}
+
+.book-info h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.book-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.book-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.read-btn {
+  background: var(--blue);
+  color: white;
+}
+
+.save-btn {
+  background: #edf0ff;
+  color: var(--blue);
+}
+
+.audio-btn {
+  background: #fff0dc;
+  color: #9a5a00;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 20px 0;
+  grid-column: 1/-1;
+}
+
+.premium {
+  margin: 55px auto;
+  padding: 45px 20px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(120deg,#7655df,#263fa7);
+}
+
+.premium h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.premium p {
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.premium button {
+  background: var(--gold);
+  color: #27213a;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.player {
+  background: white;
+  padding: 20px;
+  margin: 35px auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #192b4d12;
+}
+
+.player button {
+  border: none;
+  background: var(--blue);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 30px 7%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+  nav a {
+    margin: 5px;
+    display: inline-block;
+  }
+  .hero {
+    padding: 45px 5%;
+  }
+  .container {
+    width: 92%;
+  }
+  .books {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+  }
+  .book-cover {
+    height: 165px;
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 Global <span>Book Library</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#library">Library</a>
+    <a href="#saved">Saved</a>
+    <a href="#audio">Audio</a>
+    <a href="#premium">Premium</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Discover a World of Knowledge</h1>
+  <p>Read, Learn and Listen to Books from Around the World.</p>
+
+  <div class="search-box">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search books, authors...">
+    <button onclick="searchBooks()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="library">
+
+  <div class="section-title">
+    <h2>Explore Categories</h2>
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="filterBooks('All',this)">All</button>
+    <button class="category" onclick="filterBooks('Fiction',this)">Fiction</button>
+    <button class="category" onclick="filterBooks('Science',this)">Science</button>
+    <button class="category" onclick="filterBooks('History',this)">History</button>
+    <button class="category" onclick="filterBooks('Education',this)">Education</button>
+    <button class="category" onclick="filterBooks('Technology',this)">Technology</button>
+  </div>
+
+  <div class="section-title">
+    <h2>Popular Books</h2>
+    <span id="bookCount">0 Books</span>
+  </div>
+
+  <div class="books" id="bookList"></div>
+
+  <section class="player" id="audio">
+    <h2>🎧 Audio Library</h2>
+    <p id="audioTitle">Select a book to listen to its description.</p>
+    <button onclick="playAudio()">▶ Listen</button>
+    <button onclick="stopAudio()">■ Stop</button>
+    <p style="font-size:12px;color:#778198;margin-top:10px">
+      Uses your device's available speech engine.
+    </p>
+  </section>
+
+  <section class="premium" id="premium">
+    <h2>⭐ Global Premium</h2>
+    <p>
+      Unlock an enhanced reading experience.<br>
+      Discover more books and enjoy premium features.
+    </p>
+    <button onclick="premiumInfo()">Explore Premium</button>
+  </section>
+
+  <section id="saved">
+    <div class="section-title">
+      <h2>❤️ Your Saved Books</h2>
+    </div>
+    <div class="books" id="savedList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <h2>🌍 Global <span>Book Library</span></h2>
+  <p>Knowledge Has No Borders.</p>
+  <p>© 2026 Global Book Library. All rights reserved.</p>
+</footer>
+
+<script>
+const books = [
+  {
+    id:1,
+    title:"The Great Adventure",
+    author:"Sample Author",
+    category:"Fiction",
+    color:"cover-2",
+    description:"An exciting fictional adventure story."
+  },
+  {
+    id:2,
+    title:"Science and Universe",
+    author:"Sample Author",
+    category:"Science",
+    color:"cover-3",
+    description:"Explore science, space and the universe."
+  },
+  {
+    id:3,
+    title:"World History",
+    author:"Sample Author",
+    category:"History",
+    color:"cover-4",
+    description:"Discover important events in world history."
+  },
+  {
+    id:4,
+    title:"Learn Every Day",
+    author:"Sample Author",
+    category:"Education",
+    color:"cover-5",
+    description:"A book about education and lifelong learning."
+  },
+  {
+    id:5,
+    title:"Future Technology",
+    author:"Sample Author",
+    category:"Technology",
+    color:"",
+    description:"Explore artificial intelligence and technology."
+  },
+  {
+    id:6,
+    title:"Dreams and Stories",
+    author:"Sample Author",
+    category:"Fiction",
+    color:"cover-3",
+    description:"A collection of fictional stories."
+  }
+];
+
+let selectedCategory = "All";
+
+function getSaved() {
+  try {
+    return JSON.parse(localStorage.getItem("savedBooks") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem("savedBooks", JSON.stringify(data));
+}
+
+function renderBooks(list, elementId) {
+  const container = document.getElementById(elementId);
+
+  if (!list.length) {
+    container.innerHTML =
+      '<p class="empty">No books found.</p>';
+    return;
+  }
+
+  container.innerHTML = list.map(book => `
+    <article class="book">
+      <div class="book-cover ${book.color}">
+        📖 ${escapeHTML(book.title)}
+      </div>
+      <div class="book-info">
+        <h3>${escapeHTML(book.title)}</h3>
+        <p>${escapeHTML(book.author)}<br>
+        ${escapeHTML(book.category)}</p>
+        <div class="book-actions">
+          <button class="btn read-btn"
+            onclick="readBook(${book.id})">Read</button>
+          <button class="btn save-btn"
+            onclick="toggleSave(${book.id})">♡ Save</button>
+          <button class="btn audio-btn"
+            onclick="selectAudio(${book.id})">🎧 Audio</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function updateLibrary() {
+  const filtered = books.filter(book => {
+    return selectedCategory === "All" ||
+      book.category === selectedCategory;
+  });
+
+  renderBooks(filtered, "bookList");
+  document.getElementById("bookCount").textContent =
+    filtered.length + " Books";
+}
+
+function filterBooks(category, button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  updateLibrary();
+}
+
+function searchBooks() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const filtered = books.filter(book =>
+    (book.title + " " + book.author + " " +
+    book.category).toLowerCase().includes(query)
+  );
+
+  renderBooks(filtered, "bookList");
+  document.getElementById("bookCount").textContent =
+    filtered.length + " Books";
+}
+
+function toggleSave(id) {
+  let saved = getSaved();
+
+  if (saved.includes(id)) {
+    saved = saved.filter(item => item !== id);
+  } else {
+    saved.push(id);
+  }
+
+  saveData(saved);
+  updateSaved();
+}
+
+function updateSaved() {
+  const saved = getSaved();
+  const list = books.filter(book => saved.includes(book.id));
+  renderBooks(list, "savedList");
+}
+
+function readBook(id) {
+  const book = books.find(item => item.id === id);
+
+  document.getElementById("audioTitle").textContent =
+    book.title + ": " + book.description;
+
+  alert(
+    "This is a sample book listing. Full book reading requires an authorized book file or reading link."
+  );
+
+  selectAudio(id);
+  document.getElementById("audio").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function selectAudio(id) {
+  const book = books.find(item => item.id === id);
+
+  document.getElementById("audioTitle").textContent =
+    book.title + ". " + book.description;
+}
+
+function playAudio() {
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported in this browser.");
+    return;
+  }
+
+  const text = document.getElementById("audioTitle").textContent;
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  speechSynthesis.speak(utterance);
+}
+
+function stopAudio() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
+
+function premiumInfo() {
+  alert(
+    "Premium membership is a demo. Payment and subscription services are not connected yet."
+  );
+}
+
+updateLibrary();
+updateSaved();
+</script>
+
+</body>
+</html>
